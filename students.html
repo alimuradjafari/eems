@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Students Management</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <!--for the horizontal scroll-->
+    <style>
+        .card-body { overflow-x: auto; }
+        .table { min-width: 1200px; }
+    </style>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-2 sidebar">
+                <div class="text-center mb-4">
+                    <h3 class="text-white">EliteCenter</h3>
+                </div>
+                <ul class="nav flex-column">
+                    <li class="nav-item"><a class="nav-link" href="../index.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="students.html"><i class="fas fa-user-graduate"></i> Students</a></li>
+                    <li class="nav-item"><a class="nav-link" href="teachers.html"><i class="fas fa-chalkboard-teacher"></i> Teachers</a></li>
+                    <li class="nav-item"><a class="nav-link" href="courses.html"><i class="fas fa-book"></i> Courses</a></li>
+                    <li class="nav-item"><a class="nav-link" href="enrollments.html"><i class="fas fa-clipboard-list"></i> Enrollments</a></li>
+                    <li class="nav-item"><a class="nav-link" href="fees.html"><i class="fas fa-money-bill-wave"></i> Fees</a></li>
+                    <li class="nav-item"><a class="nav-link" href="timetable.html"><i class="fas fa-calendar-alt"></i> Timetable</a></li>
+                    <li class="nav-item"><a class="nav-link" href="attendance.html"><i class="fas fa-clipboard-check"></i> Attendance</a></li>
+                    <li class="nav-item"><a class="nav-link" href="exams.html"><i class="fas fa-file-alt"></i> Exams & Results</a></li>
+                    <li class="nav-item"><a class="nav-link" href="salary.html"><i class="fas fa-money-check"></i> Salary</a></li>
+                    <li class="nav-item mt-4"><a class="nav-link text-warning" href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                </ul>
+            </div>
+
+            <div class="col-md-10 main-content">
+                <div class="header mb-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h2>Students Management</h2>
+                            <p>Manage student records and information</p>
+                        </div>
+                        <div class="text-end">
+                            <span class="badge bg-danger">Administrator</span>
+                            <button class="btn btn-outline-secondary btn-sm ms-2" onclick="logout()">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between mb-4">
+                    <button class="btn btn-primary" onclick="showStudentForm()">
+                        <i class="fas fa-plus"></i> Add New Student
+                    </button>
+                    <div class="d-flex">
+                        <input type="text" class="form-control me-2" 
+                            id="searchInput" 
+                            placeholder="Search students..." 
+                            onkeyup="searchStudents()">
+                        <button class="btn btn-outline-secondary" onclick="searchStudents()">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header"><h5>All Students</h5></div>
+                    <div class="card-body"> <!-- This div will have horizontal scroll -->
+                        <table class="table table-striped"> <!-- This table has min-width -->
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Photo</th>
+                                    <th>Name</th>
+                                    <th>F/Name</th>
+                                    <th>Gender</th>
+                                    <th>Age</th>
+                                    <th>NIC</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>School</th>
+                                    <th>Class</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="studentsTableBody">
+                                <!-- Students will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Student Form Modal -->
+    <div class="modal fade" id="formModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="formModalLabel">Add New Student</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="studentForm">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">First Name *</label>
+                                    <input type="text" class="form-control" id="firstName" name="firstName" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Last Name</label>
+                                    <input type="text" class="form-control" id="lastName" name="lastName">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Father Name *</label>
+                                    <input type="text" class="form-control" id="fatherName" name="fatherName" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Gender *</label>
+                                    <select class="form-control" id="gender" name="gender" required>
+                                        <option value="">Select Gender</option>
+                                        <option value="M">Male</option>
+                                        <option value="F">Female</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Date of Birth *</label>
+                                    <input type="date" class="form-control" id="dob" name="dob" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">NIC Number *</label>
+                                    <input type="text" class="form-control" id="nicNumber" name="nicNumber" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Email</label>
+                                    <input type="email" class="form-control" id="email" name="email">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Phone Number</label>
+                                    <input type="text" class="form-control" id="phonNo" name="phonNo">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">School</label>
+                                    <input type="text" class="form-control" id="school" name="school">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Class</label>
+                                    <input type="text" class="form-control" id="sch_class" name="sch_class">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Address</label>
+                            <textarea class="form-control" id="address" name="address" rows="3"></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <small class="text-muted">* Required fields</small>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary" form="studentForm">Save Student</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/script.js"></script>
+    <script src="../js/login.js"></script>
+
+    <script>
+        // Global variable to track editing
+        let currentEditingStudentId = null;
+
+        // Function to load students
+        async function loadStudents() {
+            try {
+                console.log('Loading students data...');
+                
+                const response = await fetch('http://localhost:5000/api/students');
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const students = await response.json();
+                console.log('Students data received:', students);
+                
+                // Get the table body
+                const tbody = document.getElementById('studentsTableBody');
+                tbody.innerHTML = '';  // Clear existing rows
+                
+                // Add each student to the table
+                if (students.length > 0) {
+                    students.forEach(student => {
+                        const row = document.createElement('tr');
+
+                        // Calculate age from date of birth
+                        let age = 'N/A';
+
+                        if (student.dob) {
+                            const birthDate = new Date(student.dob);
+                            const today = new Date();
+
+                            age = today.getFullYear() - birthDate.getFullYear();
+
+                            const monthDiff = today.getMonth() - birthDate.getMonth();
+                            const dayDiff = today.getDate() - birthDate.getDate();
+
+                            // If birthday hasn't happened yet this year, subtract 1
+                            if (monthDiff < 0 || (monthDiff === 0 && dayDiff < 0)) {
+                                age--;
+                            }
+                        }
+
+                        row.innerHTML = `
+                            <td>${student.studentID}</td>
+                            <td>
+                                <img src="../static/photos/${student.studentID}.png"
+                                    onerror="this.src='../static/photos/default.png'"
+                                    style="width:40px; height:40px; border-radius:50%; object-fit:cover;">
+                            </td>
+                            <td>${student.Name || ''}</td>
+                            <td>${student.fatherName || 'N/A'}</td>
+                            <td>${student.gender || 'N/A'}</td>
+                            <td>${age}</td>
+                            <td>${student.nicNumber || 'N/A'}</td>
+                            <td>${student.email || 'N/A'}</td>
+                            <td>${student.phonNo || 'N/A'}</td>
+                            <td>${student.school || 'N/A'}</td>
+                            <td>${student.sch_class || 'N/A'}</td>
+                            <td class="action-buttons">
+                                <button class="btn btn-sm btn-warning" onclick="editStudent(${student.studentID})">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn btn-sm btn-danger" onclick="deleteStudent(${student.studentID})">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </td>
+                        `;
+                        
+                        tbody.appendChild(row);
+                    });
+                } else {
+                    // Show message if no students
+                    tbody.innerHTML = `
+                        <tr>
+                            <td colspan="12" class="text-center text-muted">
+                                No students found
+                            </td>
+                        </tr>
+                    `;
+                }
+                
+                console.log(`Loaded ${students.length} students`);
+                
+            } catch (error) {
+                console.error('Error loading students:', error);
+                
+                // Show error in table
+                const tbody = document.getElementById('studentsTableBody');
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="12" class="text-center text-danger">
+                            Error loading students data
+                        </td>
+                    </tr>
+                `;
+            }
+        }
+            
+        // Function to show form for adding/editing student
+        function showStudentForm(student = null) {
+            currentEditingStudentId = student ? student.studentID : null;
+            
+            // Set modal title
+            document.getElementById('formModalLabel').textContent = 
+                student ? 'Edit Student' : 'Add New Student';
+            
+            // Fill form with student data if editing
+            if (student) {
+                document.getElementById('firstName').value = student.firstName || '';
+                document.getElementById('lastName').value = student.lastName || '';
+                document.getElementById('fatherName').value = student.fatherName || '';
+                document.getElementById('gender').value = student.gender || '';
+                document.getElementById('dob').value = student.dob || '';
+                document.getElementById('nicNumber').value = student.nicNumber || '';
+                document.getElementById('email').value = student.email || '';
+                document.getElementById('phonNo').value = student.phonNo || '';
+                document.getElementById('school').value = student.school || '';
+                document.getElementById('sch_class').value = student.sch_class || '';
+                document.getElementById('address').value = student.address || '';
+            } else {
+                // Clear form for new student
+                document.getElementById('studentForm').reset();
+            }
+            
+            // Show modal
+            const modal = new bootstrap.Modal(document.getElementById('formModal'));
+            modal.show();
+        }
+
+        // Function to edit student
+        async function editStudent(studentId) {
+            try {
+                console.log(`Editing student ID: ${studentId}`);
+                
+                const response = await fetch(`http://localhost:5000/api/students/${studentId}`);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const student = await response.json();
+                
+                if (student.error) {
+                    alert(`Error: ${student.error}`);
+                    return;
+                }
+                
+                // Show form with student data
+                showStudentForm(student);
+                
+            } catch (error) {
+                console.error('Error fetching student data:', error);
+                alert('Could not load student data for editing.');
+            }
+        }
+
+        // Function to handle form submission
+        async function submitStudentForm(event) {
+            event.preventDefault();
+            
+            // Get form data
+            const formData = {
+                firstName: document.getElementById('firstName').value,
+                lastName: document.getElementById('lastName').value,
+                fatherName: document.getElementById('fatherName').value,
+                gender: document.getElementById('gender').value,
+                dob: document.getElementById('dob').value,
+                nicNumber: document.getElementById('nicNumber').value,
+                email: document.getElementById('email').value,
+                phonNo: document.getElementById('phonNo').value,
+                school: document.getElementById('school').value,
+                sch_class: document.getElementById('sch_class').value,
+                address: document.getElementById('address').value
+            };
+            
+            // Validate required fields
+            if (!formData.firstName || !formData.fatherName || !formData.gender || !formData.dob || !formData.nicNumber) {
+                alert('Please fill in all required fields (First Name, Father Name, Gender, Date of Birth, NIC Number)');
+                return;
+            }
+            
+            try {
+                let url = 'http://localhost:5000/api/students';
+                let method = 'POST';
+                
+                if (currentEditingStudentId) {
+                    url = `http://localhost:5000/api/students/${currentEditingStudentId}`;
+                    method = 'PUT';
+                }
+                
+                const response = await fetch(url, {
+                    method: method,
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(formData)
+                });
+                
+                const result = await response.json();
+                
+                if (!response.ok) {
+                    throw new Error(result.error || 'Operation failed');
+                }
+                
+                // Show success message
+                alert(currentEditingStudentId ? 'Student updated successfully!' : 'Student added successfully!');
+                
+                // Close modal
+                const modal = bootstrap.Modal.getInstance(document.getElementById('formModal'));
+                modal.hide();
+                
+                // Reload students list
+                loadStudents();
+                
+                // Clear editing state
+                currentEditingStudentId = null;
+                
+            } catch (error) {
+                console.error('Error saving student:', error);
+                alert(`Error: ${error.message}`);
+            }
+        }
+
+        // Function to delete student
+        async function deleteStudent(studentId) {
+            if (!confirm('Are you sure you want to delete this student? This action cannot be undone.')) {
+                return;
+            }
+            
+            try {
+                const response = await fetch(`http://localhost:5000/api/students/${studentId}`, {
+                    method: 'DELETE'
+                });
+                
+                const result = await response.json();
+                
+                if (!response.ok) {
+                    throw new Error(result.error || 'Delete failed');
+                }
+                
+                // Show success message
+                alert('Student deleted successfully!');
+                
+                // Reload students list
+                loadStudents();
+                
+            } catch (error) {
+                console.error('Error deleting student:', error);
+                alert(`Error: ${error.message}`);
+            }
+        }
+
+        // Function to search students
+        async function searchStudents() {
+            try {
+                const searchTerm = document.getElementById('searchInput').value;
+                console.log('Searching for:', searchTerm);
+                
+                let url = 'http://localhost:5000/api/students';
+                if (searchTerm.trim()) {
+                    url = `http://localhost:5000/api/students/search?q=${encodeURIComponent(searchTerm)}`;
+                }
+                
+                const response = await fetch(url);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const students = await response.json();
+                console.log('Search results:', students);
+                
+                // Update table with search results - USING SAME FORMAT AS loadStudents()
+                const tbody = document.getElementById('studentsTableBody');
+                tbody.innerHTML = '';
+                
+                if (students.length > 0) {
+                    students.forEach(student => {
+                        const row = document.createElement('tr');
+
+                        // Calculate age from date of birth
+                        let age = 'N/A';
+
+                        if (student.dob) {
+                            const birthDate = new Date(student.dob);
+                            const today = new Date();
+
+                            age = today.getFullYear() - birthDate.getFullYear();
+
+                            const monthDiff = today.getMonth() - birthDate.getMonth();
+                            const dayDiff = today.getDate() - birthDate.getDate();
+
+                            // If birthday hasn't happened yet this year, subtract 1
+                            if (monthDiff < 0 || (monthDiff === 0 && dayDiff < 0)) {
+                                age--;
+                            }
+                        }
+
+                        row.innerHTML = `
+                            <td>${student.studentID}</td>
+                            <td>
+                                <img src="../static/photos/${student.photo_path}"
+                                    onerror="this.src='../static/photos/default.png'"
+                                    style="width:40px; height:40px; border-radius:50%; object-fit:cover;">
+                            </td>
+                            <td>${student.Name || ''}</td>
+                            <td>${student.fatherName || 'N/A'}</td>
+                            <td>${student.gender || 'N/A'}</td>
+                            <td>${age}</td>
+                            <td>${student.nicNumber || 'N/A'}</td>
+                            <td>${student.email || 'N/A'}</td>
+                            <td>${student.phonNo || 'N/A'}</td>
+                            <td>${student.school || 'N/A'}</td>
+                            <td>${student.sch_class || 'N/A'}</td>
+                            <td class="action-buttons">
+                                <button class="btn btn-sm btn-warning" onclick="editStudent(${student.studentID})">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn btn-sm btn-danger" onclick="deleteStudent(${student.studentID})">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </td>
+                        `;
+                        
+                        tbody.appendChild(row);
+                    });
+                } else {
+                    tbody.innerHTML = `
+                        <tr>
+                            <td colspan="12" class="text-center text-muted">
+                                No students found
+                            </td>
+                        </tr>
+                    `;
+                }
+                
+                console.log(`Found ${students.length} students`);
+                
+            } catch (error) {
+                console.error('Error searching students:', error);
+                alert('Error searching students. Please try again.');
+            }
+        }
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            loadStudents();
+            
+            // Add event listener to form submit
+            document.getElementById('studentForm').addEventListener('submit', submitStudentForm);
+        });
+    </script> 
+</body>
+</html>

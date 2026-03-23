@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salary Management</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-2 sidebar">
+                <div class="text-center mb-4">
+                    <h3 class="text-white">EliteCenter</h3>
+                </div>
+                <ul class="nav flex-column">
+                    <li class="nav-item"><a class="nav-link" href="../index.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="students.html"><i class="fas fa-user-graduate"></i> Students</a></li>
+                    <li class="nav-item"><a class="nav-link" href="teachers.html"><i class="fas fa-chalkboard-teacher"></i> Teachers</a></li>
+                    <li class="nav-item"><a class="nav-link" href="courses.html"><i class="fas fa-book"></i> Courses</a></li>
+                    <li class="nav-item"><a class="nav-link" href="enrollments.html"><i class="fas fa-clipboard-list"></i> Enrollments</a></li>
+                    <li class="nav-item"><a class="nav-link" href="fees.html"><i class="fas fa-money-bill-wave"></i> Fees</a></li>
+                    <li class="nav-item"><a class="nav-link" href="timetable.html"><i class="fas fa-calendar-alt"></i> Timetable</a></li>
+                    <li class="nav-item"><a class="nav-link" href="attendance.html"><i class="fas fa-clipboard-check"></i> Attendance</a></li>
+                    <li class="nav-item"><a class="nav-link" href="exams.html"><i class="fas fa-file-alt"></i> Exams & Results</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="salary.html"><i class="fas fa-money-check"></i> Salary</a></li>
+                    <li class="nav-item mt-4"><a class="nav-link text-warning" href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                </ul>
+            </div>
+
+            <div class="col-md-10 main-content">
+                <div class="header mb-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h2>Salary Management</h2>
+                            <p>Manage teacher salaries and payments</p>
+                        </div>
+                        <div class="text-end">
+                            <span class="badge bg-danger">Administrator</span>
+                            <button class="btn btn-outline-secondary btn-sm ms-2" onclick="logout()">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mb-4">
+                    <div class="col-md-3">
+                        <div class="stats-card students">
+                            <i class="fas fa-money-bill-wave"></i>
+                            <div class="number">$8,500</div>
+                            <div class="label">Total Paid This Month</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stats-card teachers">
+                            <i class="fas fa-users"></i>
+                            <div class="number">12</div>
+                            <div class="label">Teachers Paid</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stats-card courses">
+                            <i class="fas fa-clock"></i>
+                            <div class="number">5</div>
+                            <div class="label">Pending Payments</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stats-card revenue">
+                            <i class="fas fa-calendar"></i>
+                            <div class="number">January</div>
+                            <div class="label">Current Month</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between mb-4">
+                    <button class="btn btn-primary" onclick="processSalary()">
+                        <i class="fas fa-calculator"></i> Process Salary
+                    </button>
+                    <div class="d-flex">
+                        <select class="form-control me-2">
+                            <option>January 2024</option>
+                            <option>December 2023</option>
+                            <option>November 2023</option>
+                        </select>
+                        <button class="btn btn-outline-secondary"><i class="fas fa-filter"></i></button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header"><h5>Salary Records - January 2024</h5></div>
+                    <div class="card-body">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Salary ID</th>
+                                    <th>Teacher Name</th>
+                                    <th>Month</th>
+                                    <th>Year</th>
+                                    <th>Amount</th>
+                                    <th>Payment Date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>10001</td>
+                                    <td>Dr. Robert Wilson</td>
+                                    <td>January</td>
+                                    <td>2024</td>
+                                    <td>$1,200.00</td>
+                                    <td>2024-01-05</td>
+                                    <td><span class="badge bg-success">Paid</span></td>
+                                    <td class="action-buttons">
+                                        <button class="btn btn-sm btn-info" onclick="viewSlip(10001)"><i class="fas fa-receipt"></i></button>
+                                        <button class="btn btn-sm btn-warning" onclick="editSalary(10001)"><i class="fas fa-edit"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>10002</td>
+                                    <td>Prof. Sarah Davis</td>
+                                    <td>January</td>
+                                    <td>2024</td>
+                                    <td>$950.00</td>
+                                    <td>2024-01-05</td>
+                                    <td><span class="badge bg-success">Paid</span></td>
+                                    <td class="action-buttons">
+                                        <button class="btn btn-sm btn-info" onclick="viewSlip(10002)"><i class="fas fa-receipt"></i></button>
+                                        <button class="btn btn-sm btn-warning" onclick="editSalary(10002)"><i class="fas fa-edit"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>10003</td>
+                                    <td>Ms. Thompson</td>
+                                    <td>January</td>
+                                    <td>2024</td>
+                                    <td>$800.00</td>
+                                    <td>-</td>
+                                    <td><span class="badge bg-warning">Pending</span></td>
+                                    <td class="action-buttons">
+                                        <button class="btn btn-sm btn-success" onclick="paySalary(10003)"><i class="fas fa-money-check"></i></button>
+                                        <button class="btn btn-sm btn-warning" onclick="editSalary(10003)"><i class="fas fa-edit"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card mt-4">
+                    <div class="card-header"><h5>Teacher Salary Structure</h5></div>
+                    <div class="card-body">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Teacher Name</th>
+                                    <th>Job Type</th>
+                                    <th>Base Salary</th>
+                                    <th>Allowances</th>
+                                    <th>Deductions</th>
+                                    <th>Net Salary</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Dr. Robert Wilson</td>
+                                    <td>Full-time</td>
+                                    <td>$1,000.00</td>
+                                    <td>$200.00</td>
+                                    <td>$0.00</td>
+                                    <td>$1,200.00</td>
+                                    <td class="action-buttons">
+                                        <button class="btn btn-sm btn-warning" onclick="editStructure(2001)"><i class="fas fa-edit"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Prof. Sarah Davis</td>
+                                    <td>Part-time</td>
+                                    <td>$800.00</td>
+                                    <td>$150.00</td>
+                                    <td>$0.00</td>
+                                    <td>$950.00</td>
+                                    <td class="action-buttons">
+                                        <button class="btn btn-sm btn-warning" onclick="editStructure(2002)"><i class="fas fa-edit"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Ms. Thompson</td>
+                                    <td>Part-time</td>
+                                    <td>$700.00</td>
+                                    <td>$100.00</td>
+                                    <td>$0.00</td>
+                                    <td>$800.00</td>
+                                    <td class="action-buttons">
+                                        <button class="btn btn-sm btn-warning" onclick="editStructure(2003)"><i class="fas fa-edit"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Salary Payment Modal -->
+    <div class="modal fade" id="salaryModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Process Salary Payment</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="salaryForm">
+                        <div class="mb-3">
+                            <label class="form-label">Teacher</label>
+                            <select class="form-control" name="teacherID" required>
+                                <option value="">Select Teacher</option>
+                                <option value="2001">Dr. Robert Wilson</option>
+                                <option value="2002">Prof. Sarah Davis</option>
+                                <option value="2003">Ms. Thompson</option>
+                            </select>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Month</label>
+                                    <select class="form-control" name="month" required>
+                                        <option value="">Select Month</option>
+                                        <option value="1">January</option>
+                                        <option value="2">February</option>
+                                        <option value="3">March</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Year</label>
+                                    <input type="number" class="form-control" name="year" value="2024" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Amount ($)</label>
+                            <input type="number" class="form-control" name="amount" step="0.01" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Payment Date</label>
+                            <input type="date" class="form-control" name="paid_date" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Salary Slip (PDF)</label>
+                            <input type="file" class="form-control" name="slip_path" accept=".pdf">
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary">Process Payment</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/script.js"></script>
+    <script src="../js/login.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const user = checkAuth();
+            if (!user) {
+                window.location.href = '../login.html';
+            }
+        });
+
+        function processSalary() {
+            const modal = new bootstrap.Modal(document.getElementById('salaryModal'));
+            modal.show();
+        }
+        
+        function viewSlip(salaryId) {
+            alert(`Viewing salary slip for: ${salaryId}`);
+        }
+        
+        function editSalary(salaryId) {
+            alert(`Editing salary record: ${salaryId}`);
+            const modal = new bootstrap.Modal(document.getElementById('salaryModal'));
+            modal.show();
+        }
+        
+        function paySalary(salaryId) {
+            alert(`Processing payment for salary: ${salaryId}`);
+            const modal = new bootstrap.Modal(document.getElementById('salaryModal'));
+            modal.show();
+        }
+        
+        function editStructure(teacherId) {
+            alert(`Editing salary structure for teacher: ${teacherId}`);
+        }
+    </script>
+</body>
+</html>

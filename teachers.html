@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teachers Management</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <!--for the horizontal scroll-->
+    <style>
+        .card-body { overflow-x: auto; }
+        .table { min-width: 1200px; }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-2 sidebar">
+                <div class="text-center mb-4">
+                    <h3 class="text-white">EliteCenter</h3>
+                </div>
+                <ul class="nav flex-column">
+                    <li class="nav-item"><a class="nav-link" href="../index.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="students.html"><i class="fas fa-user-graduate"></i> Students</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="teachers.html"><i class="fas fa-chalkboard-teacher"></i> Teachers</a></li>
+                    <li class="nav-item"><a class="nav-link" href="courses.html"><i class="fas fa-book"></i> Courses</a></li>
+                    <li class="nav-item"><a class="nav-link" href="enrollments.html"><i class="fas fa-clipboard-list"></i> Enrollments</a></li>
+                    <li class="nav-item"><a class="nav-link" href="fees.html"><i class="fas fa-money-bill-wave"></i> Fees</a></li>
+                    <li class="nav-item"><a class="nav-link" href="timetable.html"><i class="fas fa-calendar-alt"></i> Timetable</a></li>
+                    <li class="nav-item"><a class="nav-link" href="attendance.html"><i class="fas fa-clipboard-check"></i> Attendance</a></li>
+                    <li class="nav-item"><a class="nav-link" href="exams.html"><i class="fas fa-file-alt"></i> Exams & Results</a></li>
+                    <li class="nav-item"><a class="nav-link" href="salary.html"><i class="fas fa-money-check"></i> Salary</a></li>
+                    <li class="nav-item mt-4"><a class="nav-link text-warning" href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                </ul>
+            </div>
+
+            <div class="col-md-10 main-content">
+                <div class="header mb-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h2>Teachers Management</h2>
+                            <p>Manage teacher records and information</p>
+                        </div>
+                        <div class="text-end">
+                            <span class="badge bg-danger">Administrator</span>
+                            <button class="btn btn-outline-secondary btn-sm ms-2" onclick="logout()">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between mb-4">
+                    <button class="btn btn-primary" onclick="showTeacherForm()">
+                        <i class="fas fa-plus"></i> Add New Teacher
+                    </button>
+                    <div class="d-flex">
+                        <input type="text" class="form-control me-2" 
+                            id="searchInput" 
+                            placeholder="Search students..." 
+                            onkeyup="searchTeachers()">
+                        <button class="btn btn-outline-secondary" onclick="searchTeachers()">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+
+
+                <div class="card">
+                    <div class="card-header"><h5>All Teachers</h5></div>
+                    <div class="card-body"> <!-- This div will have horizontal scroll -->
+                        <table class="table table-striped"> <!-- This table has min-width -->
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Photo</th>
+                                    <th>Name</th>
+                                    <th>F/Name</th>
+                                    <th>Gender</th>
+                                    <th>NIC</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Degree</th>
+                                    <th>Major</th>
+                                    <th>Job Type</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="teachersTableBody">
+                                <!-- Teachers will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Teacher Form Modal -->
+    <div class="modal fade" id="formModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="formModalLabel">Add New Teacher</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="teacherForm">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">First Name *</label>
+                                    <input type="text" class="form-control" id="firstName" name="firstName" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Last Name</label>
+                                    <input type="text" class="form-control" id="lastName" name="lastName">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Father Name *</label>
+                                    <input type="text" class="form-control" id="fatherName" name="fatherName" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Gender *</label>
+                                    <select class="form-control" id="gender" name="gender" required>
+                                        <option value="">Select Gender</option>
+                                        <option value="M">Male</option>
+                                        <option value="F">Female</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Date of Birth *</label>
+                                    <input type="date" class="form-control" id="dob" name="dob" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">NIC Number *</label>
+                                    <input type="text" class="form-control" id="nicNumber" name="nicNumber" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Email</label>
+                                    <input type="email" class="form-control" id="email" name="email">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Phone Number</label>
+                                    <input type="text" class="form-control" id="phonNo" name="phonNo">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Degree</label>
+                                    <input type="text" class="form-control" id="degree" name="degree">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Major</label>
+                                    <input type="text" class="form-control" id="major" name="major">
+                                </div>
+                            </div>
+                            <div class="col-md-6"><div class="mb-3"><label class="form-label">Job Type</label><select class="form-control" id="jobtype" name="jobtype"><option value="">Select</option><option value="Full-time">Full-time</option><option value="Part-time">Part-time</option><option value="Contract">Contract</option></select></div></div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Address</label>
+                            <textarea class="form-control" id="address" name="address" rows="3"></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <small class="text-muted">* Required fields</small>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary" form="teacherForm">Save Teacher</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/script.js"></script>
+    <script src="../js/login.js"></script>
+    <script>
+        // Global variable to track editing
+        let currentEditingTeacherId = null;
+
+        // Function to load teachers
+        async function loadTeachers() {
+            try {
+                console.log('Loading teachers data...');
+                
+                const response = await fetch('http://localhost:5000/api/teachers');
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const teachers = await response.json();
+                console.log('teachers data received:', teachers);
+                
+                // Get the table body
+                const tbody = document.getElementById('teachersTableBody');
+                tbody.innerHTML = '';  // Clear existing rows
+                
+                // Add each teacher to the table
+                if (teachers.length > 0) {
+                    teachers.forEach(teacher => {
+                        const row = document.createElement('tr');
+
+                        row.innerHTML = `
+                            <td>${teacher.teacherID}</td>
+                            <td>
+                                <img src="../static/photos/${teacher.photo_path}"
+                                    onerror="this.src='../static/photos/default.jpg'"
+                                    style="width:40px; height:40px; border-radius:50%; object-fit:cover;">
+                            </td>
+                            <td>${teacher.Name || ''}</td>
+                            <td>${teacher.fatherName || 'N/A'}</td>
+                            <td>${teacher.gender || 'N/A'}</td>
+                            <td>${teacher.nicNumber || 'N/A'}</td>
+                            <td>${teacher.email || 'N/A'}</td>
+                            <td>${teacher.phonNo || 'N/A'}</td>
+                            <td>${teacher.degree || 'N/A'}</td>
+                            <td>${teacher.major || 'N/A'}</td>
+                            <td>${teacher.jobtype || 'N/A'}</td>
+                            <td class="action-buttons">
+                                <button class="btn btn-sm btn-warning" onclick="editTeacher(${teacher.teacherID})">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn btn-sm btn-danger" onclick="deleteTeacher(${teacher.teacherID})">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </td>
+                        `;
+                        
+                        tbody.appendChild(row);
+                    });
+                } else {
+                    // Show message if no teachers
+                    tbody.innerHTML = `
+                        <tr>
+                            <td colspan="12" class="text-center text-muted">
+                                No teachers found
+                            </td>
+                        </tr>
+                    `;
+                }
+                
+                console.log(`Loaded ${teachers.length} teachers`);
+                
+            } catch (error) {
+                console.error('Error loading teachers:', error);
+                
+                // Show error in table
+                const tbody = document.getElementById('teachersTableBody');
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="12" class="text-center text-danger">
+                            Error loading teachers data
+                        </td>
+                    </tr>
+                `;
+            }
+        }
+            
+        // Function to show form for adding/editing teacher
+        function showTeacherForm(teacher = null) {
+            currentEditingTeacherId = teacher ? teacher.teacherID : null;
+            
+            // Set modal title
+            document.getElementById('formModalLabel').textContent = 
+                teacher ? 'Edit Teacher' : 'Add New Teacher';
+            
+            // Fill form with teacher data if editing
+            if (teacher) {
+                document.getElementById('firstName').value = teacher.firstName || '';
+                document.getElementById('lastName').value = teacher.lastName || '';
+                document.getElementById('fatherName').value = teacher.fatherName || '';
+                document.getElementById('gender').value = teacher.gender || '';
+                document.getElementById('dob').value = teacher.dob || '';
+                document.getElementById('nicNumber').value = teacher.nicNumber || '';
+                document.getElementById('email').value = teacher.email || '';
+                document.getElementById('phonNo').value = teacher.phonNo || '';
+                document.getElementById('degree').value = teacher.degree || '';
+                document.getElementById('major').value = teacher.major || '';
+                document.getElementById('jobtype').value = teacher.jobtype || '';
+                document.getElementById('address').value = teacher.address || '';
+            } else {
+                // Clear form for new teacher
+                document.getElementById('teacherForm').reset();
+            }
+            
+            // Show modal
+            const modal = new bootstrap.Modal(document.getElementById('formModal'));
+            modal.show();
+        }
+
+        // Function to edit teacher
+        async function editTeacher(teacherId) {
+            try {
+                console.log(`Editing teacher ID: ${teacherId}`);
+                
+                const response = await fetch(`http://localhost:5000/api/teachers/${teacherId}`);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const teacher = await response.json();
+                
+                if (teacher.error) {
+                    alert(`Error: ${teacher.error}`);
+                    return;
+                }
+                
+                // Show form with teacher data
+                showTeacherForm(teacher);
+                
+            } catch (error) {
+                console.error('Error fetching teacher data:', error);
+                alert('Could not load teacher data for editing.');
+            }
+        }
+
+        // Function to handle form submission
+        async function submitTeacherForm(event) {
+            event.preventDefault();
+            
+            // Get form data
+            const formData = {
+                firstName: document.getElementById('firstName').value,
+                lastName: document.getElementById('lastName').value,
+                fatherName: document.getElementById('fatherName').value,
+                gender: document.getElementById('gender').value,
+                dob: document.getElementById('dob').value,
+                nicNumber: document.getElementById('nicNumber').value,
+                email: document.getElementById('email').value,
+                phonNo: document.getElementById('phonNo').value,
+                degree: document.getElementById('degree').value,
+                major: document.getElementById('major').value,
+                jobtype: document.getElementById('jobtype').value,
+                address: document.getElementById('address').value
+            };
+            
+            // Validate required fields
+            if (!formData.firstName || !formData.fatherName || !formData.gender || !formData.dob || !formData.nicNumber) {
+                alert('Please fill in all required fields (First Name, Father Name, Gender, Date of Birth, NIC Number)');
+                return;
+            }
+            
+            try {
+                let url = 'http://localhost:5000/api/teachers';
+                let method = 'POST';
+                
+                if (currentEditingTeacherId) {
+                    url = `http://localhost:5000/api/teachers/${currentEditingTeacherId}`;
+                    method = 'PUT';
+                }
+                
+                const response = await fetch(url, {
+                    method: method,
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(formData)
+                });
+                
+                const result = await response.json();
+                
+                if (!response.ok) {
+                    throw new Error(result.error || 'Operation failed');
+                }
+                
+                // Show success message
+                alert(currentEditingTeacherId ? 'Teacher updated successfully!' : 'Teacher added successfully!');
+                
+                // Close modal
+                const modal = bootstrap.Modal.getInstance(document.getElementById('formModal'));
+                modal.hide();
+                
+                // Reload students list
+                loadTeachers();
+                
+                // Clear editing state
+                currentEditingTeacherId = null;
+                
+            } catch (error) {
+                console.error('Error saving teacher:', error);
+                alert(`Error: ${error.message}`);
+            }
+        }
+
+        // Function to delete teacher
+        async function deleteTeacher(teacherId) {
+            if (!confirm('Are you sure you want to delete this teacher? This action cannot be undone.')) {
+                return;
+            }
+            
+            try {
+                const response = await fetch(`http://localhost:5000/api/teachers/${teacherId}`, {
+                    method: 'DELETE'
+                });
+                
+                const result = await response.json();
+                
+                if (!response.ok) {
+                    throw new Error(result.error || 'Delete failed');
+                }
+                
+                // Show success message
+                alert('Teacher deleted successfully!');
+                
+                // Reload teachers list
+                loadTeachers();
+                
+            } catch (error) {
+                console.error('Error deleting student:', error);
+                alert(`Error: ${error.message}`);
+            }
+        }
+
+        // Function to search teachers
+        async function searchTeachers() {
+            try {
+                const searchTerm = document.getElementById('searchInput').value;
+                console.log('Searching for:', searchTerm);
+                
+                let url = 'http://localhost:5000/api/teachers';
+                if (searchTerm.trim()) {
+                    url = `http://localhost:5000/api/teachers/search?q=${encodeURIComponent(searchTerm)}`;
+                }
+                
+                const response = await fetch(url);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const teachers = await response.json();
+                console.log('Search results:', teachers);
+                
+                // Update table with search results - USING SAME FORMAT AS loadTeachers()
+                const tbody = document.getElementById('teachersTableBody');
+                tbody.innerHTML = '';
+                
+                if (teachers.length > 0) {
+                    teachers.forEach(teacher => {
+                        const row = document.createElement('tr');
+
+                        row.innerHTML = `
+                            <td>${teacher.teacherID}</td>
+                            <td>
+                                <img src="../static/photos/${teacher.photo_path}"
+                                    onerror="this.src='../static/photos/default.jpg'"
+                                    style="width:40px; height:40px; border-radius:50%; object-fit:cover;">
+                            </td>
+                            <td>${teacher.Name || ''}</td>
+                            <td>${teacher.fatherName || 'N/A'}</td>
+                            <td>${teacher.gender || 'N/A'}</td>
+                            <td>${teacher.nicNumber || 'N/A'}</td>
+                            <td>${teacher.email || 'N/A'}</td>
+                            <td>${teacher.phonNo || 'N/A'}</td>
+                            <td>${teacher.degree || 'N/A'}</td>
+                            <td>${teacher.major || 'N/A'}</td>
+                            <td>${teacher.jobtype || 'N/A'}</td>
+                            <td class="action-buttons">
+                                <button class="btn btn-sm btn-warning" onclick="editTeacher(${teacher.teacherID})">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn btn-sm btn-danger" onclick="deleteTeacher(${teacher.teacherID})">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </td>
+                        `;
+                        
+                        tbody.appendChild(row);
+                    });
+                } else {
+                    tbody.innerHTML = `
+                        <tr>
+                            <td colspan="12" class="text-center text-muted">
+                                No teachers found
+                            </td>
+                        </tr>
+                    `;
+                }
+                
+                console.log(`Found ${teachers.length} teachers`);
+                
+            } catch (error) {
+                console.error('Error searching teachers:', error);
+                alert('Error searching teachers. Please try again.');
+            }
+        }
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            loadTeachers();
+            
+            // Add event listener to form submit
+            document.getElementById('teacherForm').addEventListener('submit', submitTeacherForm);
+        });
+    </script>
+</body>
+</html>

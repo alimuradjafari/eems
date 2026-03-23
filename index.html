@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Educational Management System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-2 sidebar">
+                <div class="text-center mb-4">
+                    <h3 class="text-white">EliteCenter</h3>
+                </div>
+                <ul class="nav flex-column">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">
+                            <i class="fas fa-tachometer-alt"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="pages/students.html">
+                            <i class="fas fa-user-graduate"></i> Students
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="pages/teachers.html">
+                            <i class="fas fa-chalkboard-teacher"></i> Teachers
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="pages/courses.html">
+                            <i class="fas fa-book"></i> Courses
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="pages/enrollments.html">
+                            <i class="fas fa-clipboard-list"></i> Enrollments
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="pages/fees.html">
+                            <i class="fas fa-money-bill-wave"></i> Fees
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="pages/timetable.html">
+                            <i class="fas fa-calendar-alt"></i> Timetable
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="pages/attendance.html">
+                            <i class="fas fa-clipboard-check"></i> Attendance
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="pages/exams.html">
+                            <i class="fas fa-file-alt"></i> Exams & Results
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="pages/salary.html">
+                            <i class="fas fa-money-check"></i> Salary
+                        </a>
+                    </li>
+                    <li class="nav-item mt-4">
+                        <a class="nav-link text-warning" href="#" onclick="logout()">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-md-10 main-content">
+                <div class="header mb-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h2>Dashboard</h2>
+                            <p>Educational Management System</p>
+                        </div>
+                        <div class="text-end">
+                            <span class="badge bg-danger" id="userRole">Administrator</span>
+                            <button class="btn btn-outline-secondary btn-sm ms-2" onclick="logout()">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="row mb-4">
+                    <div class="col-md-3">
+                        <div class="stats-card students">
+                            <i class="fas fa-user-graduate"></i>
+                            <div class="number"></div>
+                            <div class="label">Students</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stats-card teachers">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                            <div class="number"></div>
+                            <div class="label">Teachers</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stats-card courses">
+                            <i class="fas fa-book"></i>
+                            <div class="number"></div>
+                            <div class="label">Courses</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stats-card revenue">
+                            <i class="fas fa-money-bill-wave"></i>
+                            <div class="number"></div>
+                            <div class="label">Revenue</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activities -->
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5>Recent Enrollments</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table" id="recentEnrollments">
+                                    <thead>
+                                        <tr>
+                                            <th>Student</th>
+                                            <th>Course</th>
+                                            <th>Date</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td colspan="3" class="text-center text-muted">
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5>Upcoming Exams</h5>
+                            </div>
+                            <div class="card-body">
+                                <table class="table" id="upcomingExams">
+                                    <thead>
+                                        <tr>
+                                            <th>Course</th>
+                                            <th>Type</th>
+                                            <th>Date</th>
+                                            <th>Marks</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- Data will be loaded here by JavaScript -->
+                                        <tr>
+                                            <td colspan="4" class="text-center text-muted">
+                                                Loading exams...
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/login.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const user = checkAuth();
+            if (!user) {
+                window.location.href = 'login.html';
+            } else {
+                document.getElementById('userRole').textContent = user.role.charAt(0).toUpperCase() + user.role.slice(1);
+            }
+        });
+    </script>
+    <script>
+    // Function to load dashboard statistics
+    async function loadDashboardStats() {
+        try {
+            console.log('Loading dashboard statistics...');
+            
+            // Fetch data from our backend API
+            const response = await fetch('http://localhost:5000/api/dashboard/stats');
+            
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            
+            const data = await response.json();
+            console.log('Dashboard data received:', data);
+            
+            // Update the stats cards with real data
+            if (data.students !== undefined) {
+                document.querySelector('.stats-card.students .number').textContent = data.students;
+            }
+            
+            if (data.teachers !== undefined) {
+                document.querySelector('.stats-card.teachers .number').textContent = data.teachers;
+            }
+            
+            if (data.courses !== undefined) {
+                document.querySelector('.stats-card.courses .number').textContent = data.courses;
+            }
+            
+            if (data.revenues !== undefined) {
+                document.querySelector('.stats-card.revenue .number').textContent =data.revenues.toLocaleString() +' Afg'  ;
+            }
+            
+            console.log('Dashboard updated successfully!');
+            
+        } catch (error) {
+            console.error('Error loading dashboard stats:', error);
+            // Show error message to user
+            alert('Could not load dashboard data. Please check if backend is running.');
+        }
+    }
+    
+    // Function to load recent enrollments
+    async function loadRecentEnrollments() {
+        try {
+            console.log('Loading recent enrollments...');
+            
+            const response = await fetch('http://localhost:5000/api/enrollment/recent');
+            
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            
+            const enrollments = await response.json();
+            console.log('Recent enrollments:', enrollments);
+            
+            // Get the table body for enrollments
+            const enrollmentsTbody = document.querySelector('#recentEnrollments tbody');
+            enrollmentsTbody.innerHTML = '';  // Clear existing rows
+            
+            // Add each enrollment to the table
+            if (enrollments.length > 0) {
+                enrollments.forEach(enrollment => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${enrollment.Name}</td>
+                        <td>${enrollment.course_name}</td>
+                        <td>${enrollment.enroll_date}</td>
+                    `;
+                    enrollmentsTbody.appendChild(row);
+                });
+            } else {
+                // Show message if no enrollments
+                enrollmentsTbody.innerHTML = `
+                    <tr>
+                        <td colspan="3" class="text-center text-muted">
+                            No recent enrollments found
+                        </td>
+                    </tr>
+                `;
+            }
+            
+            console.log(`Loaded ${enrollments.length} recent enrollments`);
+            
+        } catch (error) {
+            console.error('Error loading recent enrollments:', error);
+            
+            // Show error in table
+            const enrollmentsTbody = document.querySelector('#recentEnrollments tbody');
+            enrollmentsTbody.innerHTML = `
+                <tr>
+                    <td colspan="3" class="text-center text-danger">
+                        Error loading enrollments
+                    </td>
+                </tr>
+            `;
+        }
+    }
+
+    // Function to load upcoming exams
+    async function loadUpcomingExams() {
+        try {
+            console.log('Loading upcoming exams...');
+            
+            const response = await fetch('http://localhost:5000/api/exams/upcoming');
+            
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            
+            const exams = await response.json();
+            console.log('Upcoming exams:', exams);
+            
+            // Get the table body for upcoming exams
+            const examsTbody = document.querySelector('#upcomingExams tbody');
+            examsTbody.innerHTML = '';  // Clear existing rows
+            
+            // Add each exam to the table
+            if (exams.length > 0) {
+                exams.forEach(exam => {
+                    const row = document.createElement('tr');
+                    
+                    // Format the exam date nicely
+                    const examDate = new Date(exam.exam_date);
+                    const formattedDate = examDate.toLocaleDateString('en-US', {
+                        month: 'short',
+                        day: 'numeric'
+                    });
+                    
+                    // Add exam type badge
+                    let typeBadge = '';
+                    if (exam.exam_type === 'Final') {
+                        typeBadge = '<span class="badge bg-danger">Final</span>';
+                    } else if (exam.exam_type === 'Midterm') {
+                        typeBadge = '<span class="badge bg-warning">Midterm</span>';
+                    } else {
+                        typeBadge = `<span class="badge bg-info">${exam.exam_type}</span>`;
+                    }
+                    
+                    row.innerHTML = `
+                        <td><strong>${exam.course_name}</strong></td>
+                        <td>${typeBadge}</td>
+                        <td>${formattedDate}</td>
+                    <td>${exam.total_marks}</td>
+                    `;
+                    examsTbody.appendChild(row);
+                });
+            } else {
+                // Show message if no exams
+                examsTbody.innerHTML = `
+                    <tr>
+                        <td colspan="4" class="text-center text-muted">
+                            No upcoming exams scheduled
+                        </td>
+                    </tr>
+                `;
+            }
+            
+            console.log(`Loaded ${exams.length} upcoming exams`);
+            
+        } catch (error) {
+            console.error('Error loading upcoming exams:', error);
+            
+            // Show error in table
+            const examsTbody = document.querySelector('#upcomingExams tbody');
+            examsTbody.innerHTML = `
+                <tr>
+                    <td colspan="4" class="text-center text-danger">
+                        Error loading exams data
+                    </td>
+                </tr>
+            `;
+        }
+    }
+
+   //main function to load all dashboard data
+    async function loadDashboardData() {
+        console.log('Loading all dashboard data...');
+        
+        // Load all data
+        await Promise.all([
+            loadDashboardStats(),
+            loadRecentEnrollments(),
+            loadUpcomingExams() 
+        ]);
+        
+        console.log('All dashboard data loaded successfully!');
+    }
+    
+    // Load dashboard when page loads
+    document.addEventListener('DOMContentLoaded', function() {
+        console.log('Page loaded, loading dashboard data...');
+        loadDashboardData();
+    });
+</script>
+</body>
+</html>

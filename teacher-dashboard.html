@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-2 sidebar">
+                <div class="text-center mb-4">
+                    <h3 class="text-white">EduCenter</h3>
+                    <p class="text-light small" id="teacherName">Teacher</p>
+                </div>
+                <ul class="nav flex-column">
+                    <li class="nav-item"><a class="nav-link active" href="teacher-dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="teacher-classes.html"><i class="fas fa-book"></i> My Classes</a></li>
+                    <li class="nav-item"><a class="nav-link" href="teacher-attendance.html"><i class="fas fa-clipboard-check"></i> Attendance</a></li>
+                    <li class="nav-item"><a class="nav-link" href="teacher-grades.html"><i class="fas fa-file-alt"></i> Grades</a></li>
+                    <li class="nav-item"><a class="nav-link" href="teacher-timetable.html"><i class="fas fa-calendar-alt"></i> Timetable</a></li>
+                    <li class="nav-item"><a class="nav-link" href="teacher-profile.html"><i class="fas fa-user"></i> Profile</a></li>
+                    <li class="nav-item mt-4"><a class="nav-link text-warning" href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                </ul>
+            </div>
+
+            <div class="col-md-10 main-content">
+                <div class="header mb-4">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h2>Teacher Dashboard</h2>
+                            <p>Welcome back, <span id="welcomeName">Teacher</span>!</p>
+                        </div>
+                        <div class="text-end">
+                            <span class="badge bg-primary" id="userRole">Teacher</span>
+                            <button class="btn btn-outline-secondary btn-sm ms-2" onclick="logout()">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mb-4">
+                    <div class="col-md-3">
+                        <div class="stats-card students">
+                            <i class="fas fa-users"></i>
+                            <div class="number" id="totalStudents">45</div>
+                            <div class="label">Total Students</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stats-card teachers">
+                            <i class="fas fa-book"></i>
+                            <div class="number" id="totalClasses">3</div>
+                            <div class="label">Classes</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stats-card courses">
+                            <i class="fas fa-chalkboard"></i>
+                            <div class="number" id="weeklyHours">12</div>
+                            <div class="label">Weekly Hours</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stats-card revenue">
+                            <i class="fas fa-calendar-check"></i>
+                            <div class="number" id="attendanceRate">92%</div>
+                            <div class="label">Avg Attendance</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header"><h5>Today's Schedule</h5></div>
+                            <div class="card-body">
+                                <div class="schedule-item mb-3 p-3 border rounded">
+                                    <div class="d-flex justify-content-between"><strong>Mathematics - Grade 10</strong><span class="badge bg-primary">09:00 - 10:00</span></div>
+                                    <small class="text-muted">Room 101 | 25 Students</small>
+                                </div>
+                                <div class="schedule-item mb-3 p-3 border rounded">
+                                    <div class="d-flex justify-content-between"><strong>Science - Grade 11</strong><span class="badge bg-success">11:00 - 12:00</span></div>
+                                    <small class="text-muted">Room 102 | 20 Students</small>
+                                </div>
+                                <div class="schedule-item p-3 border rounded">
+                                    <div class="d-flex justify-content-between"><strong>Mathematics - Grade 9</strong><span class="badge bg-warning">14:00 - 15:00</span></div>
+                                    <small class="text-muted">Room 101 | 22 Students</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header"><h5>Quick Actions</h5></div>
+                            <div class="card-body">
+                                <div class="row g-3">
+                                    <div class="col-md-6"><a href="teacher-attendance.html" class="btn btn-outline-primary w-100 h-100 py-3"><i class="fas fa-clipboard-check fa-2x mb-2"></i><br>Take Attendance</a></div>
+                                    <div class="col-md-6"><a href="teacher-grades.html" class="btn btn-outline-success w-100 h-100 py-3"><i class="fas fa-edit fa-2x mb-2"></i><br>Enter Grades</a></div>
+                                    <div class="col-md-6"><a href="teacher-timetable.html" class="btn btn-outline-info w-100 h-100 py-3"><i class="fas fa-calendar fa-2x mb-2"></i><br>View Timetable</a></div>
+                                    <div class="col-md-6"><a href="teacher-profile.html" class="btn btn-outline-secondary w-100 h-100 py-3"><i class="fas fa-user fa-2x mb-2"></i><br>My Profile</a></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mt-4">
+                    <div class="card-header"><h5>Recent Activities</h5></div>
+                    <div class="card-body">
+                        <div class="activity-timeline">
+                            <div class="activity-item d-flex mb-3">
+                                <div class="activity-icon me-3"><i class="fas fa-clipboard-check text-success"></i></div>
+                                <div class="activity-content"><strong>Attendance Marked</strong><p class="mb-1">Mathematics - Grade 10 (24/25 present)</p><small class="text-muted">Today, 09:15 AM</small></div>
+                            </div>
+                            <div class="activity-item d-flex mb-3">
+                                <div class="activity-icon me-3"><i class="fas fa-edit text-primary"></i></div>
+                                <div class="activity-content"><strong>Grades Updated</strong><p class="mb-1">Science quiz results entered</p><small class="text-muted">Yesterday, 03:30 PM</small></div>
+                            </div>
+                            <div class="activity-item d-flex">
+                                <div class="activity-icon me-3"><i class="fas fa-book text-warning"></i></div>
+                                <div class="activity-content"><strong>Class Completed</strong><p class="mb-1">Mathematics - Grade 9 - Algebra chapter</p><small class="text-muted">Jan 14, 2024, 03:00 PM</small></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/login.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const user = checkAuth();
+            if (user) {
+                document.getElementById('teacherName').textContent = user.name;
+                document.getElementById('welcomeName').textContent = user.name;
+                document.getElementById('userRole').textContent = user.role.charAt(0).toUpperCase() + user.role.slice(1);
+            }
+        });
+    </script>
+</body>
+</html>
